@@ -5,7 +5,7 @@ from app.models import Menu
 
 @app.route('/')
 def home():
-	return jsonify({ "status": "ok cool!", "version": "4" })
+	return jsonify({ "status": "ok", "version": "10" })
 
 @app.route('/menu')
 def menu():
