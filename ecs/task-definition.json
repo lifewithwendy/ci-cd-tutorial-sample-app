@@ -1,0 +1,25 @@
+{
+  "family": "ci-cd-app",
+  "requiresCompatibilities": ["EC2"],
+  "networkMode": "bridge",
+  "executionRoleArn": "arn:aws:iam::319514648018:role/ecsTaskExecutionRole",
+  "containerDefinitions": [
+    {
+      "name": "app",
+      "image": "319514648018.dkr.ecr.ap-southeast-2.amazonaws.com/ci-cd-app:5ab03b2f8a80c22032b8aecadb07b29dc01dd5b2",
+      "essential": true,
+      "memoryReservation": 256,
+      "portMappings": [
+        { "containerPort": 8000, "hostPort": 80, "protocol": "tcp" }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/ci-cd-app",
+          "awslogs-region": "ap-southeast-2",
+          "awslogs-stream-prefix": "app"
+        }
+      }
+    }
+  ]
+}
